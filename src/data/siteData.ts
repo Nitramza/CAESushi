@@ -52,6 +52,7 @@ export const siteData = {
   navbarMenuBackground: "/images/separador-menu.svg",
   heroBackground: "/images/1-Camaron.svg",
   menuBackground: "/images/menu-mosaico.svg",
+  menuTitleShrimp: "/images/icon-camaron.svg",
   heroImage: "/images/fondo-platillos.webp",
   promotionImage: "/images/rocca-clean.jpg",
   aboutImage: "/images/restaurante.jpg",
