@@ -1,8 +1,21 @@
 import type { Metadata } from "next";
 import { Barlow, Barlow_Condensed } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import { siteData, siteUrl, withBasePath } from "@/data/siteData";
 import "./globals.css";
+
+const outrun = localFont({
+  src: "./fonts/outrun.ttf",
+  variable: "--font-outrun",
+  display: "swap",
+});
+
+const wisemaid = localFont({
+  src: "./fonts/wisemaid.otf",
+  variable: "--font-wisemaid",
+  display: "swap",
+});
 
 const barlow = Barlow({
   subsets: ["latin"],
@@ -103,7 +116,7 @@ const restaurantSchema = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es-MX" className={`${barlow.variable} ${barlowCondensed.variable}`}>
+    <html lang="es-MX" className={`${barlow.variable} ${barlowCondensed.variable} ${outrun.variable} ${wisemaid.variable}`}>
       <body>
         <script
           type="application/ld+json"

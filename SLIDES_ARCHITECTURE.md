@@ -13,6 +13,12 @@ Este documento registra la implementación de la experiencia por pantallas compl
 - No mostrar flechas visuales para navegar entre slides.
 - Mantener el estado del menú y del pedido al cambiar de sección.
 
+## Estado de version
+
+- Release documentado: `425a212` (`feat: finalizar experiencia responsive y modales`).
+- `develop` y `release` locales y remotos apuntan al mismo commit.
+- Validaciones: TypeScript, build estatico, formato Git y auditoria de dependencias de produccion.
+
 ## Estructura de navegación
 
 La navegación se define mediante `navItems` en `src/components/site-experience.tsx`. Cada elemento relaciona una etiqueta visible con un hash estable:
@@ -51,7 +57,8 @@ Los componentes de sección permanecen montados. Esto conserva filtros, cantidad
 - Navegación completa en escritorio.
 - Botón hamburguesa y panel compacto en móvil.
 - Opción activa indicada mediante `aria-current="page"` y acento naranja.
-- Fondo color card con blur y borde sutil para legibilidad sobre cualquier contenido.
+- Fondo blanco con blur y borde sutil para legibilidad sobre cualquier contenido.
+- El panel móvil se despliega a ancho completo.
 
 El logo no debe regresar al contenido del hero ni aplicar filtros de inversión o brillo.
 
@@ -60,12 +67,13 @@ El logo no debe regresar al contenido del hero ni aplicar filtros de inversión 
 - El slide de Inicio usa una composición contenida, no un hero full-bleed.
 - El card principal divide contenido y fotografía en dos columnas en escritorio.
 - Debajo contiene tres resúmenes navegables: Promos, Quiénes somos y Ubicación y horarios.
-- Cada resumen usa una card horizontal con miniatura y conserva la fila única en escritorio.
+- Cada resumen es una card textual sin imagen y conserva la fila única en escritorio.
+- El resumen de Promos usa fondo naranja, borde y contraste combinando blanco y azul.
 - La fotografía principal ocupa una fracción mayor del card y aumenta de tamaño y zoom en 2K/4K.
 - Los resúmenes enlazan a sus slides completos y no duplican formularios ni lógica de pedido.
 - Todos los cards exteriores comparten el ancho máximo y los márgenes laterales del Menú.
 - En móvil el card principal apila fotografía y contenido; los resúmenes se sustituyen por un CTA único `Cómo llegar`.
-- Los títulos principales de Menú, Promos, Quiénes somos y Ubicación usan el acento naranja.
+- Los títulos principales de Menú, Promos, Quiénes somos y Ubicación comparten la misma escala responsive; su tratamiento de color respeta cada sección.
 - En 2K y 4K crecen títulos, cuerpo, paneles, fotos, horarios y CTAs para aprovechar el espacio disponible.
 
 ## Stage y visibilidad
@@ -105,7 +113,7 @@ Los slides inactivos conservan su árbol React, pero no aceptan interacción ni 
 - Header fijo a 5.2 rem de alto.
 - Navegación textual visible.
 - Slides con `100dvh` menos la altura del header.
-- Menú de productos conserva scroll interno y toolbar sticky.
+- Menú conserva scroll independiente al expandir categorías; su fondo coincide con las demás secciones.
 - Paneles de promoción, historia y ubicación se centran en el viewport disponible.
 
 ### Móvil
@@ -142,6 +150,7 @@ No se renderizan flechas, dots ni botones anterior/siguiente para la navegación
 - Los diálogos de producto y pedido se montan mediante portal en `body`, fuera del contenedor scrollable de slides.
 - Al abrir un diálogo se bloquea el scroll de fondo sin modificar la posición actual del Menú.
 - Producto y pedido conservan scroll interno con `overscroll-behavior: contain`.
+- El footer fijo y el header quedan debajo de los overlays de los diálogos.
 
 ## Archivos controladores
 
@@ -150,6 +159,22 @@ No se renderizan flechas, dots ni botones anterior/siguiente para la navegación
 | `src/components/site-experience.tsx` | Estado de slide, hash, historial, teclado, header y montaje de secciones. |
 | `src/app/globals.css` | Viewport, capas, header fijo, scroll interno, estados activos y responsive. |
 | `src/data/siteData.ts` | Contenido de negocio y productos, sin cambios por la arquitectura. |
+
+## Footer global
+
+- Un único footer se monta fuera de los slides.
+- Permanece visible en Inicio, Menú, Promos, Quiénes somos y Ubicación.
+- Usa el color de la sección activa.
+- Reserva su propia franja inferior en `slides-stage` para no tapar contenido.
+- Los diálogos portaleados y el FAB se posicionan por encima o con margen respecto al footer.
+
+## Seguridad y SEO
+
+- Exportación estática obligatoria con imágenes sin optimización de servidor.
+- Metadata, canonical, OpenGraph, Twitter Cards y JSON-LD Restaurant en layout.
+- Sitemap de una sola URL y robots estáticos.
+- Cabeceras con anti-framing, nosniff, referrer, permissions, CSP compatible con Analytics/Maps y COOP.
+- Auditoría de producción sin vulnerabilidades conocidas en el release documentado.
 
 ## Reglas de modificación
 

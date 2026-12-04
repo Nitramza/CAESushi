@@ -44,8 +44,8 @@ function SiteNavigation({
           <Image
             src={withBasePath(siteData.logo)}
             alt="CAE Sushi"
-            width={2100}
-            height={1200}
+            width={1643}
+            height={892}
             priority
           />
         </a>
@@ -284,8 +284,9 @@ function MenuSection() {
     <section className="menu-section section-space" id="menu">
       <div className="container">
         <div className="section-heading menu-heading">
-          <div>
-            <h2>Menú</h2>
+          <div className="menu-title-lockup" aria-label="Menú">
+            <span className="menu-title-primary" aria-hidden="true">MENU</span>
+            <span className="menu-title-script" aria-hidden="true">menu</span>
           </div>
           <p className="section-intro">
             Elige una categoría y elige el que más se te antoje
@@ -837,13 +838,26 @@ export function SiteExperience() {
   }
 
   return (
-    <main className="site-content" data-active-slide={activeSlide} onClick={handleInternalNavigation}>
+    <main
+      className="site-content"
+      data-active-slide={activeSlide}
+      onClick={handleInternalNavigation}
+      style={{
+        "--navbar-background": `url("${withBasePath(siteData.navbarBackground)}")`,
+        "--navbar-menu-background": `url("${withBasePath(siteData.navbarMenuBackground)}")`,
+        "--hero-section-background": `url("${withBasePath(siteData.heroBackground)}")`,
+        "--menu-background": `url("${withBasePath(siteData.menuBackground)}")`,
+      } as CSSProperties}
+    >
       <SiteNavigation activeSlide={activeSlide} onNavigate={navigateTo} />
       <div className="slides-stage" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
         <motion.div className="experience-slide hero-slide" {...slideState("#inicio")}>
           <section className="hero-section" id="inicio">
             <div className="container home-dashboard">
-              <div className="hero-layout">
+              <div
+                className="hero-layout"
+                style={{ "--hero-background": `url("${withBasePath(siteData.heroImage)}")` } as CSSProperties}
+              >
                 <div className="hero-copy">
                   <h1>Rollos de <em>Sushi</em><br />que sí <em>llenan</em>.</h1>
                   <p className="hero-description">Sushi estilo culichi preparado al momento en San Andrés Cholula.</p>
@@ -863,12 +877,6 @@ export function SiteExperience() {
                     </a>
                   </div>
                 </div>
-                <div
-                  className="hero-photo-card"
-                  role="img"
-                  aria-label="Platillos de sushi de CAE Sushi"
-                  style={{ "--hero-background": `url("${withBasePath(siteData.heroImage)}")` } as CSSProperties}
-                />
               </div>
 
               <div className="home-summary-grid">
