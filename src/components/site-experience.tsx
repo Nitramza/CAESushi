@@ -285,6 +285,7 @@ function MenuSection() {
       <div className="container">
         <div className="section-heading menu-heading">
           <div className="menu-title-lockup" aria-label="Menú">
+            <img className="menu-title-shrimp" src={withBasePath(siteData.menuTitleShrimp)} alt="" aria-hidden="true" />
             <span className="menu-title-primary" aria-hidden="true">MENU</span>
             <span className="menu-title-script" aria-hidden="true">menu</span>
           </div>

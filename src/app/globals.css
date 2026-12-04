@@ -302,7 +302,7 @@ button {
 .hero-layout::before {
   position: absolute;
   inset: 0;
-  background: rgba(27, 50, 149, 0.48);
+  background: rgba(55, 58, 64, 0.55);
   content: "";
 }
 
@@ -561,6 +561,7 @@ h2 em {
 }
 
 .menu-section {
+  padding-bottom: 2.59rem;
   background-color: var(--background);
   background-image: linear-gradient(rgba(239, 243, 238, 0.58), rgba(239, 243, 238, 0.58)), var(--menu-background);
   background-position: center;
@@ -597,10 +598,13 @@ h2 em {
 }
 
 .menu-heading {
-  align-items: flex-start;
+  --menu-shrimp-height: clamp(12.5rem, 21vw, 19rem);
+  align-items: center;
   flex-direction: column;
   gap: 0.35rem;
+  padding-top: calc(var(--menu-shrimp-height) * 0.4423);
   padding-bottom: 1rem;
+  text-align: center;
 }
 
 .menu-heading > div,
@@ -613,19 +617,38 @@ h2 em {
 }
 
 .menu-title-lockup {
+  --menu-title-size: clamp(6rem, 12vw, 12rem);
+  --menu-script-size: clamp(3.9rem, 7.4vw, 7.4rem);
   position: relative;
   display: inline-grid;
   width: fit-content;
-  min-height: clamp(6.5rem, 11vw, 10rem);
+  min-height: clamp(7.8rem, 13.2vw, 12rem);
   place-items: center;
-  align-self: flex-start;
+  align-self: center;
   overflow: visible;
 }
 
+/* Camarón girado 270° (180° sobre el giro anterior) y recortado al dibujo, detrás del título:
+   3/4 de su alto visual sobresale por arriba, 1/4 queda detrás del texto.
+   Alto visual = ancho del SVG recortado (≈ 0.5897 × --menu-shrimp-height). */
+.menu-title-shrimp {
+  position: absolute;
+  top: calc(var(--menu-shrimp-height) * -0.1474);
+  left: 50%;
+  z-index: 0;
+  height: var(--menu-shrimp-height);
+  width: auto;
+  max-width: none;
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(270deg);
+}
+
 .menu-title-primary {
+  position: relative;
+  z-index: 1;
   color: var(--primary);
   font-family: var(--font-outrun), sans-serif;
-  font-size: clamp(5rem, 10vw, 10rem);
+  font-size: var(--menu-title-size);
   font-weight: 400;
   line-height: 0.8;
   letter-spacing: 0;
@@ -633,11 +656,13 @@ h2 em {
 
 .menu-title-script {
   position: absolute;
-  top: 50%;
+  z-index: 1;
+  /* Centro visual de "menu" alineado al centro de las mayúsculas de "MENU" (métricas de Outrun y Wisemaid). */
+  top: calc(50% + var(--menu-title-size) * -0.09 + var(--menu-script-size) * -0.0095);
   left: 50%;
   color: var(--accent);
   font-family: var(--font-wisemaid), cursive;
-  font-size: clamp(3.2rem, 6.2vw, 6.2rem);
+  font-size: var(--menu-script-size);
   line-height: 1;
   letter-spacing: 0;
   transform: translate(-50%, -50%);
@@ -2276,7 +2301,8 @@ h2 em {
   }
 
   .menu-section {
-    padding-block: 1.35rem;
+    padding-top: 1.35rem;
+    padding-bottom: 0.68rem;
   }
 
   .menu-section > .container {
@@ -2285,21 +2311,16 @@ h2 em {
   }
 
   .menu-heading {
-    align-items: flex-start;
+    --menu-shrimp-height: clamp(8rem, 30vw, 12rem);
+    align-items: center;
     gap: 0.2rem;
     padding-bottom: 0;
   }
 
   .menu-title-lockup {
-    min-height: 5.5rem;
-  }
-
-  .menu-title-primary {
-    font-size: clamp(4.25rem, 17vw, 5.5rem);
-  }
-
-  .menu-title-script {
-    font-size: clamp(2.8rem, 10.5vw, 3.6rem);
+    --menu-title-size: clamp(5.1rem, 20vw, 6.6rem);
+    --menu-script-size: clamp(3.4rem, 12.6vw, 4.3rem);
+    min-height: 6.6rem;
   }
 
   .menu-heading .section-intro {
