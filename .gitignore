@@ -12,3 +12,7 @@ tmp/
 temp/
 *.bak
 *.log
+# Claude Code
+.claude/
+.claude/handoff/
+CLAUDE.md
