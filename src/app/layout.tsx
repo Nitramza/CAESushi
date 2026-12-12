@@ -32,7 +32,7 @@ const barlowCondensed = Barlow_Condensed({
 });
 
 const siteBaseUrl = new URL(`${siteUrl}/`);
-const socialImage = new URL(withBasePath(siteData.heroImage), siteBaseUrl).toString();
+const socialImage = new URL(withBasePath(siteData.shareImage), siteBaseUrl).toString();
 const analyticsId = process.env.NEXT_PUBLIC_GA_ID;
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 
@@ -74,7 +74,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: socialImage,
-        alt: "Sushi estilo culichi preparado por CAE Sushi en San Andrés Cholula",
+        width: 1200,
+        height: 630,
+        alt: "Logo de CAE Sushi, sushi estilo culichi en San Andrés Cholula",
       },
     ],
   },

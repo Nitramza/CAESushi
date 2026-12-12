@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 1,
-      images: [new URL(withBasePath(siteData.heroImage), `${siteUrl}/`).toString()],
+      images: [new URL(withBasePath(siteData.shareImage), `${siteUrl}/`).toString()],
     },
   ];
 }

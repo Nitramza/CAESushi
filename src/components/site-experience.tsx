@@ -285,7 +285,6 @@ function MenuSection() {
       <div className="container">
         <div className="section-heading menu-heading">
           <div className="menu-title-lockup" aria-label="Menú">
-            <img className="menu-title-shrimp" src={withBasePath(siteData.menuTitleShrimp)} alt="" aria-hidden="true" />
             <span className="menu-title-primary" aria-hidden="true">MENU</span>
             <span className="menu-title-script" aria-hidden="true">menu</span>
           </div>
@@ -401,7 +400,7 @@ function MenuSection() {
         </AnimatePresence>
         </div>
       </div>
-      {selectedItems.length > 0 && !previewItem && !orderOpen && (
+      {selectedItems.length > 0 && !previewItem && !orderOpen && createPortal(
           <motion.button
             className="order-fab button button-primary"
             type="button"
@@ -416,7 +415,8 @@ function MenuSection() {
             <span className="order-count" aria-label={`${orderCount} productos seleccionados`}>
               {orderCount}
             </span>
-          </motion.button>
+          </motion.button>,
+          document.body
         )}
         {previewItem && createPortal(
           <motion.div
@@ -642,23 +642,84 @@ function MenuSection() {
 }
 
 function PromotionSection() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const total = siteData.promotions.length;
+
+  function goTo(index: number) {
+    setActiveIndex((index + total) % total);
+  }
+
   return (
     <section className="promotion-section section-space" id="promocion">
       <div className="container">
-        <div className="promotion-panel">
-          <div
-            className="promotion-art"
-            aria-hidden="true"
-            style={{ "--promotion-image": `url("${withBasePath(siteData.promotionImage)}")` } as CSSProperties}
-          >
-            <div className="promotion-photo" />
+        <div className="promo-carousel">
+          <div className="promo-viewport">
+            <div className="promo-track" style={{ transform: `translateX(-${activeIndex * 100}%)` }}>
+              {siteData.promotions.map((promo) => (
+                <div className="promo-slide" key={promo.label}>
+                  <div className="promotion-panel">
+                    <div
+                      className="promotion-art"
+                      aria-hidden="true"
+                      style={{ "--promotion-image": `url("${withBasePath(siteData.promotionImage)}")` } as CSSProperties}
+                    >
+                      <div className="promotion-photo" />
+                    </div>
+                    <div className="promotion-copy">
+                      <p className="eyebrow"><span /> {promo.label}</p>
+                      <h2>{promo.title}</h2>
+                      {promo.offer && (
+                        <strong className="promotion-offer"><span>{promo.offer}</span> MXN</strong>
+                      )}
+                      <p>{promo.description}</p>
+                      {promo.cta && (
+                        <a
+                          className="button button-whatsapp"
+                          href={getWhatsAppUrl(promo.cta.message)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <SiWhatsapp size={18} aria-hidden="true" />
+                          {promo.cta.label}
+                        </a>
+                      )}
+                      <span className="promotion-footnote">{promo.footnote}</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="promotion-copy">
-            <p className="eyebrow"><span /> {siteData.promotion.label}</p>
-            <h2>{siteData.promotion.title}</h2>
-            <strong className="promotion-offer"><span>{siteData.promotion.offer}</span> MXN</strong>
-            <p>{siteData.promotion.description}</p>
-            <span className="promotion-footnote">{siteData.promotion.footnote}</span>
+
+          <button
+            type="button"
+            className="promo-arrow promo-arrow-prev"
+            aria-label="Promoción anterior"
+            onClick={() => goTo(activeIndex - 1)}
+          >
+            <ArrowLeft size={20} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="promo-arrow promo-arrow-next"
+            aria-label="Promoción siguiente"
+            onClick={() => goTo(activeIndex + 1)}
+          >
+            <ArrowRight size={20} aria-hidden="true" />
+          </button>
+
+          <div className="promo-dots" role="tablist" aria-label="Promociones">
+            {siteData.promotions.map((promo, index) => (
+              <button
+                key={promo.label}
+                type="button"
+                role="tab"
+                aria-selected={index === activeIndex}
+                aria-label={`Ver promoción ${index + 1}: ${promo.label}`}
+                className={`promo-dot${index === activeIndex ? " is-active" : ""}`}
+                onClick={() => goTo(index)}
+              />
+            ))}
           </div>
         </div>
       </div>
@@ -884,7 +945,7 @@ export function SiteExperience() {
                 <a className="home-summary home-promotion" href="#promocion">
                   <span className="home-summary-copy">
                     <span className="home-summary-label">Promos</span>
-                    <strong>2 rollos naturales por $250</strong>
+                    <strong>Promos de lunes, martes y eventos</strong>
                     <span className="home-summary-link">Ver promoción</span>
                   </span>
                 </a>
@@ -903,9 +964,6 @@ export function SiteExperience() {
                   </span>
                 </a>
               </div>
-              <a className="mobile-directions-button" href="#ubicacion">
-                Cómo llegar
-              </a>
             </div>
           </section>
         </motion.div>
