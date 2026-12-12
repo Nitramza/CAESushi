@@ -28,7 +28,7 @@ Configuración del proyecto en el dashboard de Cloudflare:
 - **Preview branches:** solo `release`. Excluye `develop` y `maintenance`.
 - **Build command:** `npm run build`.
 - **Build output directory:** `out`.
-- **Variables de entorno:** `NEXT_PUBLIC_SITE_URL` con la URL del entorno (por defecto `https://cae-sushi.pages.dev`). No definas `NEXT_PUBLIC_BASE_PATH`.
+- **Variables de entorno:** `NEXT_PUBLIC_SITE_URL` con la URL del entorno (por defecto `https://caesushi.pages.dev`). No definas `NEXT_PUBLIC_BASE_PATH`.
 
 El sitio se sirve desde la raíz, así que la misma exportación funciona en `pages.dev` y en el dominio propio. Para añadir el dominio comercial, ve a **Workers & Pages > proyecto > Custom domains** y configura los DNS que indique Cloudflare; después actualiza `NEXT_PUBLIC_SITE_URL`.
 

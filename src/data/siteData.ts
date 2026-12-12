@@ -179,7 +179,7 @@ export const siteData = {
 } as const;
 
 export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://cae-sushi.pages.dev"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://caesushi.pages.dev"
 ).replace(/\/+$/, "");
 
 export function withBasePath(path: string) {
